@@ -1,0 +1,28 @@
+# Packages and build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Settings and secrets
+.env
+.env.*
+!.env.example
+
+# The app itself is hosted separately
+*.apk
+*.aab
+
+# IDE, OS and tool files
+.idea/
+.vscode/
+*.iml
+*.sw?
+.DS_Store
+Thumbs.db
+.claude/
+
+# Logs
+*.log
