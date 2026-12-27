@@ -1,14 +1,19 @@
 # JOLT site
 
-The intro page for the JOLT app, built with React, Vite and Three.js.
+The intro site for **JOLT: Job Opportunity Log & Tracker**, built with React, Vite and Three.js.
+See it at [joltapp.netlify.app](https://joltapp.netlify.app).
 
-```
-npm install
-npm run dev
-npm run build
-```
+**[Download the APK from GitHub](https://github.com/Sakib063/jolt-android-/releases/latest/download/jolt.apk)**
+(Android 7.0 or newer) · [All releases](https://github.com/Sakib063/jolt-android-/releases)
 
-Set `VITE_API_URL` in `.env` (see `.env.example`) to the address of the backend. The download
-button turns on once the backend has the app file at `downloads/job-tracker.apk`.
+## What's in it
 
-The admin panel is at `/admin/`. Its password is `ADMIN_PASSWORD` in the backend's `.env`.
+- An animated walkthrough of the app, using its real screens
+- A download button for the Android app
+- Reviews, which visitors can leave with just a name
+- A private admin panel with downloads, app users and reviews
+
+## Related projects
+
+- [Android app](https://github.com/Sakib063/jolt-android-)
+- [Backend](https://github.com/Sakib063/jolt-backend)
