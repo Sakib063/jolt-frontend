@@ -1,4 +1,5 @@
 import Closing from './components/Closing.jsx';
+import Download from './components/Download.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import HowItWorks from './components/HowItWorks.jsx';
@@ -19,6 +20,10 @@ const App = () => (
       <Questions />
       <Closing />
     </main>
+    {/* Only shown on phones, where it stays within reach */}
+    <div className="download-bar">
+      <Download />
+    </div>
   </>
 );
 

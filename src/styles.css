@@ -6,20 +6,22 @@
 }
 
 :root {
-  --navy: #1a2038;
-  --navy-text: #c3c9dd;
-  --cobalt: #2f55e0;
-  --surface: #f1f3f8;
-  --field: #e2e6f0;
-  --text: #1a2038;
-  --muted: #4d5571;
-  --periwinkle: #8fa8ff;
-  --amber: #ffb84d;
-  --coral: #ff8090;
+  /* The app's colours, from lib/theme.dart */
+  --bg: #0f1420;
+  --panel: #1a2132;
+  --line: #2a3245;
+  --text: #f3f0e6;
+  --muted: #a5adc0;
+  --faint: #6b7690;
+  --amber: #ffc247;
+  --on-amber: #1b1400;
+  --blue: #8fa8ff;
+  --coral: #ff8597;
   --edge: max(24px, calc((100vw - 1160px) / 2));
 
   color: var(--text);
-  background: var(--surface);
+  color-scheme: dark;
+  background: var(--bg);
   font-family: Manrope, system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -86,7 +88,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--periwinkle);
+  outline: 3px solid var(--amber);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -105,8 +107,8 @@ section {
   justify-content: space-between;
   height: 64px;
   padding: 0 var(--edge);
-  color: #fff;
-  background: var(--navy);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .header a {
@@ -143,7 +145,9 @@ footer a {
 }
 
 .header nav a:hover {
-  color: var(--periwinkle);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .logo {
@@ -172,7 +176,7 @@ footer a {
 
 .logo-mark i:nth-child(1) {
   width: 18px;
-  background: var(--periwinkle);
+  background: var(--blue);
 }
 
 .logo-mark i:nth-child(2) {
@@ -184,19 +188,107 @@ footer a {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  padding-block: 48px;
+  gap: 32px;
+  padding-block: 32px 40px;
   overflow: hidden;
-  color: #fff;
-  background: var(--navy);
+  border-bottom: 1px solid var(--line);
 }
 
-/* On narrow screens the cards have their own space below the text */
-.hero-scene {
-  order: 1;
-  justify-self: center;
-  width: min(100%, 560px);
-  aspect-ratio: 1;
+/* The board: cards land in a list from the first second, then a few stages turn over */
+.board li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 1px var(--line);
+  animation: land 0.9s calc(0.7s + var(--i) * 0.13s) cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+
+.board i {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border-radius: 12px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 20%, var(--bg));
+  font-style: normal;
+  font-weight: 800;
+}
+
+.board p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.board b {
+  display: block;
+  color: var(--text);
+  font-size: 1.08rem;
+}
+
+.blue {
+  --tone: var(--blue);
+}
+
+.pending {
+  --tone: #ffbe55;
+}
+
+.coral {
+  --tone: var(--coral);
+}
+
+.stage {
+  display: grid;
+  justify-items: end;
+  font-weight: 700;
+  perspective: 300px;
+}
+
+.stage > span {
+  grid-area: 1 / 1;
+  color: var(--tone);
+}
+
+.old {
+  opacity: 0;
+}
+
+.is-turning .old {
+  animation: turn-out 0.25s calc(2.6s + var(--i) * 0.3s) ease-in backwards;
+}
+
+.is-turning .new {
+  animation: turn-in 0.35s calc(2.85s + var(--i) * 0.3s) ease-out backwards;
+}
+
+@keyframes land {
+  from {
+    background: var(--line);
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+
+@keyframes turn-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateX(90deg);
+  }
+}
+
+@keyframes turn-in {
+  from {
+    opacity: 0;
+    transform: rotateX(-90deg);
+  }
 }
 
 .hero-text {
@@ -207,7 +299,7 @@ footer a {
 }
 
 .hero-text > p {
-  color: var(--navy-text);
+  color: var(--muted);
 }
 
 .hero-actions {
@@ -222,13 +314,13 @@ footer a {
   background: none;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: var(--periwinkle);
+  text-decoration-color: var(--amber);
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
 
 .text-link:hover {
-  color: var(--periwinkle);
+  color: var(--amber);
 }
 
 .button {
@@ -236,14 +328,14 @@ footer a {
   display: inline-block;
   padding: 16px 28px;
   border-radius: 14px;
-  color: #fff;
-  background: var(--cobalt);
+  color: var(--on-amber);
+  background: var(--amber);
   font-weight: 700;
   text-decoration: none;
 }
 
 .button:hover {
-  background: #4a6cec;
+  background: #ffd274;
 }
 
 .button {
@@ -251,9 +343,13 @@ footer a {
 }
 
 .button:disabled {
-  color: var(--navy-text);
-  background: #333c5e;
+  color: var(--muted);
+  background: var(--line);
   cursor: default;
+}
+
+.download-bar {
+  display: none;
 }
 
 /* Why */
@@ -288,10 +384,6 @@ footer a {
 }
 
 /* What */
-.breakdown {
-  background: #fff;
-}
-
 .section-head {
   display: grid;
   gap: 16px;
@@ -311,7 +403,7 @@ footer a {
 .post {
   padding: clamp(24px, 4vw, 40px);
   border-radius: 18px;
-  background: var(--surface);
+  background: var(--panel);
   font-size: 1.15rem;
   line-height: 1.75;
   white-space: pre-line;
@@ -322,12 +414,13 @@ mark {
   border-radius: 4px;
   color: inherit;
   background: none;
-  box-shadow: inset 0 -2px #b9c5ee;
+  box-shadow: inset 0 -2px var(--faint);
   transition: background 0.2s;
 }
 
 mark.is-active {
-  background: #ffdd9e;
+  color: var(--on-amber);
+  background: var(--amber);
   box-shadow: none;
 }
 
@@ -347,7 +440,7 @@ mark.is-active {
 }
 
 .fields button.is-active {
-  background: #ffefcf;
+  background: rgb(255 194 71 / 18%);
 }
 
 .fields span {
@@ -355,44 +448,135 @@ mark.is-active {
   font-weight: 500;
 }
 
+/* Each detail is written in from the left as its part of the post lights up */
+.fields b {
+  font-weight: 600;
+  transition: clip-path 0.45s ease-out;
+  clip-path: inset(0);
+}
+
+.fields b.is-empty {
+  clip-path: inset(0 100% 0 0);
+}
+
 /* How */
 .how > h2 {
   max-width: 16ch;
 }
 
-.walkthrough ol {
-  display: grid;
-  gap: 72px;
-  margin-top: 56px;
+.how ol {
   counter-reset: step;
 }
 
-.walkthrough li {
-  display: grid;
-  gap: 28px;
-  justify-items: start;
+.how li {
   counter-increment: step;
 }
 
-.walkthrough h3 {
+.how h3 {
   margin-bottom: 14px;
 }
 
-.walkthrough h3::before {
+.how h3::before {
   content: counter(step) '. ';
-  color: var(--cobalt);
+  color: var(--amber);
 }
 
-.walkthrough p {
+.how li p {
   max-width: 42ch;
   color: var(--muted);
+}
+
+/* A row of cards to swipe through, running to both edges of the screen */
+.swipe ol {
+  display: flex;
+  gap: 14px;
+  margin: 32px calc(-1 * var(--edge)) 0;
+  padding-inline: var(--edge);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+
+.swipe li {
+  display: grid;
+  flex: none;
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+  width: min(80vw, 320px);
+  height: 560px;
+  padding: 24px 24px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  /* The status colours, tinted as in the app */
+  background: #242c44;
+  scroll-snap-align: start;
+}
+
+.swipe li:nth-child(3n + 2) {
+  background: #352f28;
+}
+
+.swipe li:nth-child(3n) {
+  background: #352633;
+}
+
+.swipe h3 {
+  margin-bottom: 8px;
+  font-size: 1.45rem;
+}
+
+.swipe li p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.swipe .screen {
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 260px;
+  height: 100%;
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* On phones the picture rises into its card as you swipe to it */
+.swipe li:not(.is-active) .screen {
+  transform: translateY(48px);
+}
+
+.swipe .screen {
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--faint);
+  transition: width 0.2s;
+}
+
+.dots i.is-active {
+  width: 24px;
+  background: var(--amber);
 }
 
 .screen {
   display: block;
   width: min(100%, 320px);
   height: auto;
-  border: 8px solid var(--navy);
+  border: 8px solid #39435b;
   border-radius: 36px;
 }
 
@@ -437,18 +621,34 @@ mark.is-active {
   position: sticky;
   top: 64px;
   display: grid;
-  /* A fixed row, so the placeholder image cannot outgrow it */
   grid-template-rows: 100%;
   place-items: center;
   height: calc(100vh - 64px);
 }
 
-.phone .screen {
-  width: auto;
-  height: 80%;
+.phone-frame {
+  position: relative;
+  height: 82%;
+  aspect-ratio: 750 / 1624;
+  overflow: hidden;
+  border: 8px solid #39435b;
+  border-radius: 40px;
+  background: var(--bg);
+  transform: perspective(1400px) rotateY(calc(var(--side) * 9deg));
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
-/* Reviews */
+/* The next screen slides up from below, and the last one leaves at the top */
+.phone-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateY(calc(var(--from) * 100%));
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* Reviews *//* Reviews */
 .reviews-body {
   display: grid;
   gap: 40px clamp(40px, 6vw, 80px);
@@ -467,7 +667,7 @@ mark.is-active {
 }
 
 .reviews li + li {
-  border-top: 1px solid var(--field);
+  border-top: 1px solid var(--line);
 }
 
 .reviews li p {
@@ -476,12 +676,12 @@ mark.is-active {
 }
 
 .stars {
-  color: #b06a00;
+  color: var(--amber);
   letter-spacing: 2px;
 }
 
 .stars span {
-  color: #c5cbdc;
+  color: var(--faint);
 }
 
 .review-form {
@@ -489,7 +689,7 @@ mark.is-active {
   gap: 18px;
   padding: clamp(24px, 4vw, 36px);
   border-radius: 18px;
-  background: #fff;
+  background: var(--panel);
 }
 
 p.review-form {
@@ -506,10 +706,10 @@ p.review-form {
 .review-form textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #8790aa;
+  border: 1px solid var(--faint);
   border-radius: 12px;
   color: inherit;
-  background: #fff;
+  background: var(--line);
   font: inherit;
   font-weight: 500;
   resize: vertical;
@@ -530,14 +730,14 @@ p.review-form {
 .rating label {
   position: relative;
   padding-right: 10px;
-  color: #c5cbdc;
+  color: var(--faint);
   font-size: 2rem;
   line-height: 1.3;
   cursor: pointer;
 }
 
 .rating label.is-on {
-  color: #b06a00;
+  color: var(--amber);
 }
 
 .rating input {
@@ -551,7 +751,7 @@ p.review-form {
 }
 
 .rating label:has(:focus-visible) {
-  outline: 3px solid var(--periwinkle);
+  outline: 3px solid var(--amber);
   border-radius: 6px;
 }
 
@@ -561,7 +761,7 @@ p.review-form {
 }
 
 .form-error {
-  color: #b3203c;
+  color: var(--coral);
   font-weight: 600;
 }
 
@@ -570,11 +770,10 @@ p.review-form {
   display: grid;
   gap: 40px clamp(48px, 8vw, 112px);
   align-items: start;
-  background: #fff;
 }
 
 details {
-  border-bottom: 1px solid var(--field);
+  border-bottom: 1px solid var(--line);
 }
 
 summary {
@@ -585,7 +784,7 @@ summary {
 }
 
 summary::marker {
-  color: var(--cobalt);
+  color: var(--amber);
 }
 
 details p {
@@ -598,12 +797,11 @@ details p {
   display: grid;
   gap: 20px;
   padding-bottom: 32px;
-  color: #fff;
-  background: var(--navy);
+  background: var(--panel);
 }
 
 .closing > p {
-  color: var(--navy-text);
+  color: var(--muted);
 }
 
 footer {
@@ -618,28 +816,11 @@ footer {
 /* Enough width for the text beside the cards, including phones held sideways */
 @media (min-width: 860px), (min-width: 740px) and (orientation: landscape) {
   .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 6vw, 96px);
     align-items: center;
+    padding-block: 48px;
     min-height: calc(100svh - 64px);
-  }
-
-  .hero-scene {
-    position: absolute;
-    inset: 0;
-    justify-self: stretch;
-    width: auto;
-    aspect-ratio: auto;
-  }
-
-  .hero-text {
-    width: min(44vw, 500px);
-  }
-}
-
-@media (min-width: 600px) {
-  .walkthrough:not(.has-phone) li {
-    grid-template-columns: 1fr min(40vw, 320px);
-    gap: 48px;
-    align-items: center;
   }
 }
 
@@ -658,9 +839,55 @@ footer {
 }
 
 @media (max-width: 859px) {
+  .post {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  /* The details become a row to swipe through too */
+  .breakdown-body {
+    gap: 16px;
+  }
+
+  .fields {
+    /* Stays in view under the post, so you can see it fill in */
+    position: sticky;
+    bottom: 0;
+    padding-block: 10px;
+    background: var(--bg);
+    display: flex;
+    gap: 10px;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+
+  .fields li {
+    flex: none;
+    width: min(64vw, 260px);
+    scroll-snap-align: start;
+  }
+
   .fields button {
     grid-template-columns: 1fr;
     gap: 0;
+    align-content: start;
+    height: 100%;
+    padding: 10px 14px;
+  }
+
+  .fields b {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .fields button:not(.is-active) {
+    background: var(--panel);
   }
 }
 
@@ -680,6 +907,61 @@ footer {
     font-weight: 600;
   }
 
+  section {
+    padding-block: 56px;
+  }
+
+  .section-head {
+    margin-bottom: 28px;
+  }
+
+  /* One download button that stays at the bottom replaces the ones on the page */
+  .hero .button,
+  .closing > .button {
+    display: none;
+  }
+
+  .download-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: block;
+    padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+    background: var(--bg);
+    box-shadow: 0 -1px var(--line);
+  }
+
+  .download-bar .button {
+    display: block;
+    justify-self: stretch;
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  /* Clear of the download bar */
+  .fields {
+    bottom: 74px;
+  }
+
+  .board li {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 12px;
+    margin-inline: -10px;
+    padding: 10px;
+  }
+
+  .board i {
+    height: 40px;
+  }
+
+  .board b {
+    font-size: 1rem;
+  }
+
+  .board p {
+    font-size: 0.88rem;
+  }
+
   .menu-button {
     display: block;
   }
@@ -692,7 +974,7 @@ footer {
     display: none;
     gap: 0;
     padding: 0 var(--edge) 16px;
-    background: var(--navy);
+    background: var(--bg);
     font-size: 1.15rem;
   }
 
@@ -702,7 +984,7 @@ footer {
 
   .header nav a {
     padding: 12px 0;
-    border-top: 1px solid #333c5e;
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -719,5 +1001,6 @@ footer {
 
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

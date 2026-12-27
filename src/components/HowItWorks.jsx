@@ -1,15 +1,11 @@
-import { lazy, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { STEPS } from '../content/steps.js';
-import useMediaQuery, { useReducedMotion } from '../hooks/useMediaQuery.js';
-import supportsWebGL from '../scenes/supportsWebGL.js';
-import Scene from './Scene.jsx';
+import useMediaQuery from '../hooks/useMediaQuery.js';
 
-const PhoneScene = lazy(() => import('../scenes/PhoneScene.jsx'));
-const SCREENS = STEPS.map((step) => step.screen);
-
-// The step crossing the middle of the window is the active one
-const useActiveStep = (listRef) => {
+// Beside the phone, the active step is the one crossing the middle of the window.
+// In the swipeable row, it is the one in view
+const useActiveStep = (listRef, isRow) => {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const items = [...listRef.current.children];
@@ -18,26 +14,26 @@ const useActiveStep = (listRef) => {
         const entry = entries.find((item) => item.isIntersecting);
         if (entry) setActive(items.indexOf(entry.target));
       },
-      { rootMargin: '-50% 0px -50% 0px' }
+      isRow
+        ? { root: listRef.current, threshold: 0.7 }
+        : { rootMargin: '-50% 0px -50% 0px' }
     );
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [listRef]);
+  }, [listRef, isRow]);
   return active;
 };
 
 const HowItWorks = () => {
   const list = useRef(null);
-  const active = useActiveStep(list);
   const isWide = useMediaQuery('(min-width: 860px)');
-  const still = useReducedMotion();
-  const uses3D = isWide && !still && supportsWebGL;
+  const active = useActiveStep(list, !isWide);
 
   return (
     <section className="how" id="how">
       <h2>From a post to a plan, in five steps</h2>
-      <div className={uses3D ? 'walkthrough has-phone' : 'walkthrough'}>
-        <ol ref={list}>
+      <div className={isWide ? 'has-phone' : 'swipe'}>
+        <ol ref={list} tabIndex={isWide ? undefined : 0} aria-label="Steps">
           {STEPS.map(({ title, text, screen, alt }, i) => (
             <li key={title} className={i === active ? 'is-active' : undefined}>
               <div>
@@ -45,24 +41,31 @@ const HowItWorks = () => {
                 <p>{text}</p>
               </div>
               <img
-                className={uses3D ? 'visually-hidden' : 'screen'}
+                className={isWide ? 'visually-hidden' : 'screen'}
                 src={screen}
                 alt={alt}
-                width="1125"
-                height="2436"
+                width="750"
+                height="1624"
                 loading="lazy"
               />
             </li>
           ))}
         </ol>
-        {uses3D && (
-          <Scene
-            scene={PhoneScene}
-            className="phone"
-            screens={SCREENS}
-            active={active}
-            fallback={<img className="screen" src={SCREENS[active]} alt="" />}
-          />
+        {!isWide && (
+          <div className="dots" aria-hidden="true">
+            {STEPS.map(({ title }, i) => (
+              <i key={title} className={i === active ? 'is-active' : undefined} />
+            ))}
+          </div>
+        )}
+        {isWide && (
+          <div className="phone" aria-hidden="true">
+            <div className="phone-frame" style={{ '--side': active % 2 ? 1 : -1 }}>
+              {STEPS.map(({ title, screen }, i) => (
+                <img key={title} src={screen} alt="" style={{ '--from': Math.sign(i - active) }} />
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </section>

@@ -21,13 +21,13 @@ export const STEPS = [
     title: 'Open it when they call',
     text: 'Pay, place, requirements and deadline sit at the top of the page. If the post gave a phone number or email, you can call or write from here too.',
     screen: job,
-    alt: 'A saved job page with pay, location, experience, skills, deadline and buttons to call or email',
+    alt: 'A saved job page with pay, location, experience, skills, deadline, and buttons to call or move to the next round',
   },
   {
     title: 'Move it along',
-    text: 'Heard back? One tap moves the job to the next round. The bar at the top counts your interviews, pending applications and rejections.',
+    text: 'Heard back? One tap on the job moves it to the next round. Your list shows the stage of every job, and you can filter it.',
     screen: list,
-    alt: 'The My jobs screen with five applications grouped by interviews and pending',
+    alt: 'The My jobs screen listing five applications with the stage of each',
   },
   {
     title: 'Learn what they asked for',

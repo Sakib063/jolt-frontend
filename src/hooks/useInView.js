@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 
-// Tells whether an element is on screen, so that hidden scenes can stop drawing
-const useInView = (ref) => {
+// Tells whether at least this share of an element is on screen
+const useInView = (ref, threshold = 0) => {
   const [inView, setInView] = useState(false);
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold,
+    });
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [ref]);
+  }, [ref, threshold]);
   return inView;
 };
 

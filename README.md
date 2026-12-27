@@ -1,6 +1,6 @@
 # JOLT site
 
-The intro site for **JOLT: Job Opportunity Log & Tracker**, built with React, Vite and Three.js.
+The intro site for **JOLT: Job Opportunity Log & Tracker**, built with React and Vite.
 See it at [joltapp.netlify.app](https://joltapp.netlify.app).
 
 **[Download the APK from GitHub](https://github.com/Sakib063/jolt-android-/releases/latest/download/jolt.apk)**

@@ -29,7 +29,7 @@
 .table {
   padding: 24px;
   border-radius: 18px;
-  background: #fff;
+  background: var(--panel);
 }
 
 .stats dt,
@@ -73,7 +73,7 @@
 }
 
 .admin .text-link:hover {
-  color: var(--cobalt);
+  color: var(--amber);
 }
 
 .table {
