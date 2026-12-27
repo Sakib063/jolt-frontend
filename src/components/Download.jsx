@@ -16,7 +16,7 @@ const Download = () => {
 
   return available ? (
     <a className="button" href={`${API_URL}/downloads/apk`}>
-      Download for Android
+      Download App APK for Android
     </a>
   ) : (
     <button type="button" className="button" disabled>

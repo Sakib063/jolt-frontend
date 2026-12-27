@@ -34,11 +34,6 @@ const Hero = () => {
           into JOLT and it keeps the details, and where you stand, in one list.
         </p>
         <Download />
-        <div className="hero-actions">
-          <a className="text-link" href="#how">
-            See how it works
-          </a>
-        </div>
       </div>
     </section>
   );
