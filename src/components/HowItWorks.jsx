@@ -35,7 +35,7 @@ const HowItWorks = () => {
 
   return (
     <section className="how" id="how">
-      <h2>From a post to a plan, in four steps</h2>
+      <h2>From a post to a plan, in five steps</h2>
       <div className={uses3D ? 'walkthrough has-phone' : 'walkthrough'}>
         <ol ref={list}>
           {STEPS.map(({ title, text, screen, alt }, i) => (

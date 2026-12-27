@@ -1,3 +1,4 @@
+import job from '../assets/screens/job.webp';
 import learn from '../assets/screens/learn.webp';
 import list from '../assets/screens/list.webp';
 import paste from '../assets/screens/paste.webp';
@@ -17,6 +18,12 @@ export const STEPS = [
     alt: 'The Job details form filled in with the title, company, description and responsibilities',
   },
   {
+    title: 'Open it when they call',
+    text: 'Pay, place, requirements and deadline sit at the top of the page. If the post gave a phone number or email, you can call or write from here too.',
+    screen: job,
+    alt: 'A saved job page with pay, location, experience, skills, deadline and buttons to call or email',
+  },
+  {
     title: 'Move it along',
     text: 'Heard back? One tap moves the job to the next round. The bar at the top counts your interviews, pending applications and rejections.',
     screen: list,
@@ -26,6 +33,6 @@ export const STEPS = [
     title: 'Learn what they asked for',
     text: 'Open a saved job and pick one of its skills. You get two YouTube tutorials to start with, and a link to find more.',
     screen: learn,
-    alt: 'A saved job showing React tutorials from YouTube under Learn the skills',
+    alt: 'The end of a job page showing React tutorials from YouTube under Learn the skills',
   },
 ];

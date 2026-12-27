@@ -1,1 +1,1 @@
-export const APK_URL = import.meta.env.VITE_APK_URL || null;
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';

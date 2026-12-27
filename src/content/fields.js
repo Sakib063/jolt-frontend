@@ -21,6 +21,8 @@ export const FIELDS = [
   {
     id: 'howToApply',
     label: 'How to apply',
-    value: 'Send your CV to jobs@larkfield.example',
+    value: 'Send your CV to jobs@larkfield.example or call 01700-000000 by 15 January.',
   },
+  { id: 'contactEmail', label: 'Contact email', value: 'jobs@larkfield.example' },
+  { id: 'contactPhone', label: 'Contact phone', value: '01700-000000' },
 ];

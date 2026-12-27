@@ -1,0 +1,136 @@
+.admin {
+  display: grid;
+  gap: 24px;
+  padding: 48px var(--edge) 96px;
+}
+
+.admin h1 {
+  font-size: 2.2rem;
+}
+
+.admin h2 {
+  margin-top: 32px;
+  font-size: 1.5rem;
+}
+
+.login {
+  width: min(100%, 420px);
+  margin: 8vh auto 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.stats > div,
+.review-list,
+.table {
+  padding: 24px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.stats dt,
+.stats dd + dd,
+.review-list small,
+.admin th {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.stats dd {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.review-list {
+  padding-block: 8px;
+}
+
+.review-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.review-list li + li {
+  border-top: 1px solid var(--field);
+}
+
+.review-list p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+}
+
+.admin .text-link:hover {
+  color: var(--cobalt);
+}
+
+.table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 16px 12px 0;
+}
+
+td {
+  border-top: 1px solid var(--field);
+}
+
+/* Each user becomes a short list, so nothing is cut off on a phone */
+@media (max-width: 640px) {
+  .table {
+    padding-block: 8px;
+  }
+
+  thead {
+    display: none;
+  }
+
+  table,
+  tbody {
+    display: block;
+  }
+
+  tr {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+  }
+
+  tr + tr {
+    border-top: 1px solid var(--field);
+  }
+
+  td {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  td::before {
+    content: attr(data-label);
+    color: var(--muted);
+  }
+}

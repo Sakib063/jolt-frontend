@@ -4,6 +4,7 @@ import Hero from './components/Hero.jsx';
 import HowItWorks from './components/HowItWorks.jsx';
 import PostBreakdown from './components/PostBreakdown.jsx';
 import Questions from './components/Questions.jsx';
+import Reviews from './components/Reviews.jsx';
 import Why from './components/Why.jsx';
 
 const App = () => (
@@ -14,6 +15,7 @@ const App = () => (
       <Why />
       <PostBreakdown />
       <HowItWorks />
+      <Reviews />
       <Questions />
       <Closing />
     </main>

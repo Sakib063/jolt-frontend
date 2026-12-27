@@ -103,7 +103,7 @@ const Board = ({ sorted, still }) => {
   const group = useRef(null);
   const { width, height } = useThree((state) => state.viewport);
   const isWide = width > height * 1.15;
-  const scale = isWide ? Math.min(width / 12.4, 1.05) : Math.min(width / 6.4, 0.85);
+  const scale = isWide ? Math.min(width / 12.4, 1.05) : Math.min(width, height) / 6.4;
 
   // The board leans gently towards the pointer
   useFrame(({ pointer }, delta) => {
@@ -116,7 +116,7 @@ const Board = ({ sorted, still }) => {
   return (
     <group
       ref={group}
-      position={isWide ? [width * 0.215, 0, 0] : [0, -height * 0.22, 0]}
+      position={isWide ? [width * 0.215, 0, 0] : [0, 0, 0]}
       scale={scale}
     >
       {STAGES.map((stage, column) => (

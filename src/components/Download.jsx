@@ -1,12 +1,28 @@
-import { APK_URL } from '../config.js';
+import { useEffect, useState } from 'react';
 
-const Download = () =>
-  APK_URL ? (
-    <a className="button" href={APK_URL} download>
+import { request } from '../api.js';
+import { API_URL } from '../config.js';
+
+// The button is on the page twice, so both share one request
+let status;
+const loadStatus = () => (status ??= request('/downloads').catch(() => ({ available: false })));
+
+const Download = () => {
+  const [available, setAvailable] = useState(false);
+
+  useEffect(() => {
+    loadStatus().then((result) => setAvailable(result.available));
+  }, []);
+
+  return available ? (
+    <a className="button" href={`${API_URL}/downloads/apk`}>
       Download for Android
     </a>
   ) : (
-    <p className="soon">The Android app is on its way. The download will be on this page.</p>
+    <button type="button" className="button" disabled>
+      Android app coming soon
+    </button>
   );
+};
 
 export default Download;
