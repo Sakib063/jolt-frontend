@@ -19,7 +19,7 @@ export const STEPS = [
   },
   {
     title: 'Open it when they call',
-    text: 'Pay, place, requirements and deadline sit at the top of the page. If the post gave a phone number or email, you can call or write from here too.',
+    text: 'Pay, place, requirements and deadline sit at the top. Contact the recruiters via phone number or email, from the App!',
     screen: job,
     alt: 'A saved job page with pay, location, experience, skills, deadline, and buttons to call or move to the next round',
   },
@@ -31,7 +31,7 @@ export const STEPS = [
   },
   {
     title: 'Learn what they asked for',
-    text: 'Open a saved job and pick one of its skills. You get two YouTube tutorials to start with, and a link to find more.',
+    text: 'Open a saved job and pick one of its skills. Start learning with YouTube tutorials!',
     screen: learn,
     alt: 'The end of a job page showing React tutorials from YouTube under Learn the skills',
   },
