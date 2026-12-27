@@ -4,7 +4,7 @@ import { request } from '../api.js';
 
 const RATINGS = [1, 2, 3, 4, 5];
 
-const ReviewForm = () => {
+const ReviewForm = ({ onSent }) => {
   const [rating, setRating] = useState(0);
   const [state, setState] = useState({ step: 'editing' });
 
@@ -15,6 +15,7 @@ const ReviewForm = () => {
     try {
       await request('/reviews', { method: 'POST', body: { name, text, rating } });
       setState({ step: 'sent' });
+      onSent();
     } catch (error) {
       setState({ step: 'editing', error: error.message });
     }
@@ -23,7 +24,7 @@ const ReviewForm = () => {
   if (state.step === 'sent') {
     return (
       <p className="review-form" role="status">
-        <strong>Thank you.</strong> Your review will appear here.
+        <strong>Thank you.</strong> Your review has been posted.
       </p>
     );
   }

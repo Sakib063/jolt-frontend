@@ -7,10 +7,18 @@ import Stars from './Stars.jsx';
 const Reviews = () => {
   const [reviews, setReviews] = useState(null);
   const [error, setError] = useState(null);
+  const [sentCount, setSentCount] = useState(0);
 
+  // Loads the list at first, and again after each review sent
   useEffect(() => {
-    request('/reviews').then(setReviews, () => setError('Reviews could not be loaded right now.'));
-  }, []);
+    request('/reviews').then(
+      (list) => {
+        setReviews(list);
+        setError(null);
+      },
+      () => setError('Reviews could not be loaded right now.')
+    );
+  }, [sentCount]);
 
   return (
     <section className="reviews" id="reviews">
@@ -31,7 +39,7 @@ const Reviews = () => {
             </ul>
           )}
         </div>
-        <ReviewForm />
+        <ReviewForm onSent={() => setSentCount((count) => count + 1)} />
       </div>
     </section>
   );
