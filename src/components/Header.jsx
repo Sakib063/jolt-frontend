@@ -24,7 +24,6 @@ const Header = () => {
         <a href="#why">Why</a>
         <a href="#how">How it works</a>
         <a href="#reviews">Reviews</a>
-        <a href="#questions">Questions</a>
       </nav>
     </header>
   );

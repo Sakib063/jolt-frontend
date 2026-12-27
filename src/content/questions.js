@@ -24,6 +24,6 @@ export const QUESTIONS = [
   },
   {
     question: 'Is there an iPhone version?',
-    answer: 'Not yet. Job Tracker is being made for Android first.',
+    answer: 'Not yet. JOLT is being made for Android first.',
   },
 ];

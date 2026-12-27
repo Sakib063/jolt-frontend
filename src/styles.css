@@ -126,9 +126,17 @@ footer a {
   padding: 10px 0;
 }
 
+.header > a {
+  display: flex;
+}
+
+.header button {
+  white-space: nowrap;
+}
+
 .menu-button {
   display: none;
-  padding: 10px 0 10px 20px;
+  padding: 10px 0 10px 12px;
   border: 0;
   background: none;
   font-weight: 700;
@@ -144,6 +152,10 @@ footer a {
   gap: 10px;
   font-weight: 800;
   white-space: nowrap;
+}
+
+.logo-name::after {
+  content: ':';
 }
 
 .logo-mark {
@@ -653,6 +665,21 @@ footer {
 }
 
 @media (max-width: 699px) {
+  /* The full name goes on its own line, under JOLT */
+  .logo-text {
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .logo-name::after {
+    content: none;
+  }
+
+  .logo-name + span {
+    font-size: clamp(0.68rem, 3.3vw, 0.75rem);
+    font-weight: 600;
+  }
+
   .menu-button {
     display: block;
   }
@@ -676,6 +703,12 @@ footer {
   .header nav a {
     padding: 12px 0;
     border-top: 1px solid #333c5e;
+  }
+}
+
+@media (max-width: 359px) {
+  .header {
+    padding-inline: 14px;
   }
 }
 

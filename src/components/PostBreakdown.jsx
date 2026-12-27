@@ -12,8 +12,7 @@ const PostBreakdown = () => {
       <div className="section-head">
         <h2>You paste a post. It fills in the form.</h2>
         <p>
-          We gave the app this sample post, and these are the details it picked out. Choose one to
-          see where it came from.
+          Post the entire job ad, and JOLT extracts the details. It's faster than typing, and you'll never miss a detail.
         </p>
       </div>
       <div className="breakdown-body">

@@ -1,6 +1,6 @@
-# Job Tracker site
+# JOLT site
 
-The intro page for the Job Tracker app, built with React, Vite and Three.js.
+The intro page for the JOLT app, built with React, Vite and Three.js.
 
 ```
 npm install

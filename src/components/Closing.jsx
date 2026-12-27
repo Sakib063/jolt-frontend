@@ -8,7 +8,6 @@ const Closing = () => (
     <Download />
     <footer>
       <Logo />
-      <a href="#top">Back to the top</a>
     </footer>
   </section>
 );

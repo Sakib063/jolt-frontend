@@ -14,7 +14,7 @@ const Why = () => (
         remember&rdquo; and try to work out who you&rsquo;re talking to.
       </p>
       <p>
-        Job Tracker exists for that call. It keeps what the post said, so you can open the job and
+        JOLT exists for that call. It keeps what the post said, so you can open the job and
         read it while you talk.
       </p>
     </div>

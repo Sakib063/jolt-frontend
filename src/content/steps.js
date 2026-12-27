@@ -13,7 +13,7 @@ export const STEPS = [
   },
   {
     title: 'Check what it found',
-    text: 'A few seconds later the form is filled in. Fix anything that looks wrong. Nothing is saved until you press Save.',
+    text: 'App scans the details for you. Fix anything that looks wrong. Nothing is saved until you press Save.',
     screen: review,
     alt: 'The Job details form filled in with the title, company, description and responsibilities',
   },

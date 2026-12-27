@@ -5,7 +5,9 @@ const Logo = () => (
       <i />
       <i />
     </span>
-    Job Tracker
+    <span className="logo-text">
+      <span className="logo-name">JOLT</span> <span>Job Opportunity Log &amp; Tracker</span>
+    </span>
   </span>
 );
 

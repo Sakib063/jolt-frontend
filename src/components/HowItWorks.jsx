@@ -65,7 +65,6 @@ const HowItWorks = () => {
           />
         )}
       </div>
-      <p className="note">These are real screens from the app. The jobs and companies are made up.</p>
     </section>
   );
 };

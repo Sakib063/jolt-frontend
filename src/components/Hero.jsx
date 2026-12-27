@@ -31,16 +31,13 @@ const Hero = () => {
         <h1>Every job you applied for, sorted</h1>
         <p>
           One was on Facebook, one on LinkedIn, one in a friend&rsquo;s message. Paste each post
-          into Job Tracker and it keeps the details, and where you stand, in one list.
+          into JOLT and it keeps the details, and where you stand, in one list.
         </p>
         <Download />
         <div className="hero-actions">
           <a className="text-link" href="#how">
             See how it works
           </a>
-          <button type="button" className="text-link" onClick={() => setSorted(!sorted)}>
-            {sorted ? 'Scatter the jobs' : 'Sort the jobs'}
-          </button>
         </div>
       </div>
     </section>
