@@ -13,7 +13,7 @@ const Dashboard = ({ token, onExpired }) => {
       try {
         if (change) await request(change.path, { ...change, token });
         const [stats, users, reviews] = await Promise.all(
-          ['stats', 'users', 'reviews'].map((name) => request(`/admin/${name}`, { token }))
+          ['stats', 'users', 'reviews'].map((name) => request(`/admin-secret/${name}`, { token }))
         );
         setData({ stats, users, reviews });
         setError(null);
@@ -49,7 +49,6 @@ const Dashboard = ({ token, onExpired }) => {
         <div>
           <dt>Downloads</dt>
           <dd>{stats.downloads.total}</dd>
-          <dd>{stats.downloads.lastWeek} in the last 7 days</dd>
         </div>
         <div>
           <dt>Users</dt>
@@ -58,7 +57,6 @@ const Dashboard = ({ token, onExpired }) => {
         <div>
           <dt>Reviews</dt>
           <dd>{stats.reviews}</dd>
-          <dd>{stats.pendingReviews} waiting for approval</dd>
         </div>
       </dl>
       <h2>Reviews</h2>

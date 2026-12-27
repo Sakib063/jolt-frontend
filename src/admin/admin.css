@@ -33,7 +33,6 @@
 }
 
 .stats dt,
-.stats dd + dd,
 .review-list small,
 .admin th {
   color: var(--muted);

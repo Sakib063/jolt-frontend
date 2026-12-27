@@ -23,7 +23,7 @@ const ReviewForm = () => {
   if (state.step === 'sent') {
     return (
       <p className="review-form" role="status">
-        <strong>Thank you.</strong> Your review will appear here once it has been checked.
+        <strong>Thank you.</strong> Your review will appear here.
       </p>
     );
   }
@@ -58,7 +58,7 @@ const ReviewForm = () => {
         Your review
         <textarea name="text" required maxLength={600} rows={4} />
       </label>
-      <p className="hint">Your name and review will be public. We check reviews before they appear.</p>
+      <p className="hint">Your name and review will be public.</p>
       {state.error && (
         <p className="form-error" role="alert">
           {state.error}

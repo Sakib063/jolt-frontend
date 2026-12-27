@@ -12,7 +12,7 @@ const Login = ({ onLogin }) => {
     setBusy(true);
     setError(null);
     try {
-      const { token } = await request('/admin/login', { method: 'POST', body: { password } });
+      const { token } = await request('/admin-secret/login', { method: 'POST', body: { password } });
       onLogin(token);
     } catch (err) {
       setError(err.message);
