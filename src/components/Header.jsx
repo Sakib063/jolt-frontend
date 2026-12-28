@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import Logo from './Logo.jsx';
+import WebAppLink from './WebAppLink.jsx';
 
 const Header = () => {
   const [open, setOpen] = useState(false);

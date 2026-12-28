@@ -1,5 +1,6 @@
 import Download from './Download.jsx';
 import Logo from './Logo.jsx';
+import WebAppLink from './WebAppLink.jsx';
 
 const Closing = () => (
   <section className="closing">

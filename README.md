@@ -8,10 +8,8 @@ See it at [joltapp.netlify.app](https://joltapp.netlify.app).
 
 ## What's in it
 
-- An animated walkthrough of the app, using its real screens
-- A download button for the Android app
+- An animated walkthrough of the app
 - Reviews, which visitors can leave with just a name
-- A private admin panel with downloads, app users and reviews
 
 ## Related projects
 

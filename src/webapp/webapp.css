@@ -1,0 +1,743 @@
+/* The Android app's lettering and shapes, from lib/theme.dart. Colours come from styles.css */
+@font-face {
+  font-family: Barlow;
+  src: url('../assets/fonts/Barlow-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  src: url('../assets/fonts/Barlow-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/BarlowCondensed-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/BarlowCondensed-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --heading: 'Barlow Condensed', sans-serif;
+  --bar: 68px;
+  --edge: max(24px, calc((100vw - 1520px) / 2));
+
+  font-family: Barlow, system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+legend {
+  font-family: var(--heading);
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+h2,
+legend {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+b,
+strong,
+.button {
+  font-weight: 600;
+}
+
+.button {
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* Text buttons and links look the same, as in the app */
+.w-link,
+main a:not(.button, .w-row, .w-video) {
+  justify-self: start;
+  padding: 6px 0;
+  border: 0;
+  color: var(--amber);
+  background: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.w-link:hover,
+main a:not(.button, .w-row, .w-video):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.w-link:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
+.w-danger.w-link {
+  color: var(--coral);
+}
+
+.w-muted,
+main a.w-muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.w-stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Top bar */
+.w-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.w-bar a {
+  text-decoration: none;
+}
+
+.w-bar nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.w-bar nav a:not(.button) {
+  padding: 10px 0;
+  color: var(--muted);
+}
+
+.w-bar nav a:not(.button):hover,
+.w-bar nav a[aria-current] {
+  color: var(--text);
+}
+
+.w-bar .button {
+  padding: 10px 18px;
+}
+
+/* Login and the page phones get */
+.w-narrow {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+  width: min(100% - 48px, 420px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+main.w-narrow > a:first-child {
+  color: inherit;
+  text-decoration: none;
+}
+
+.w-narrow form .button {
+  justify-self: stretch;
+}
+
+.w-narrow form > .w-link {
+  justify-self: center;
+}
+
+/* Boxes to type in, with the label inside */
+.w-field {
+  display: grid;
+  padding: 8px 14px 6px;
+  border-bottom: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--line);
+  cursor: text;
+}
+
+.w-field:focus-within {
+  border-color: var(--amber);
+}
+
+.w-field:has(:user-invalid) {
+  border-color: var(--coral);
+}
+
+.w-field span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.w-field input,
+.w-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  resize: vertical;
+}
+
+.w-field textarea {
+  height: 5em;
+}
+
+/* Boxes grow with their text where the browser can do it */
+@supports (field-sizing: content) {
+  .w-field textarea {
+    height: auto;
+    min-height: 0;
+    resize: none;
+    field-sizing: content;
+  }
+}
+
+.w-password {
+  position: relative;
+}
+
+.w-password input {
+  padding-right: 52px;
+}
+
+.w-password .w-link {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+}
+
+/* Chips */
+.w-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.w-chip {
+  --tone: var(--amber);
+
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--line);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.w-chip.blue {
+  --tone: var(--blue);
+}
+
+.w-chip.pending {
+  --tone: #ffbe55;
+}
+
+.w-chip.coral {
+  --tone: var(--coral);
+}
+
+.w-chip[aria-pressed='true'] {
+  color: var(--on-amber);
+  background: var(--tone);
+}
+
+.w-chip button {
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+}
+
+/* The list beside the open job */
+.w-split {
+  display: grid;
+  padding: 0 var(--edge);
+}
+
+.w-list {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: 20px 0;
+}
+
+/* Fits the four filters on one line */
+.w-list .w-chips {
+  gap: 6px;
+}
+
+.w-list .w-chip {
+  padding-inline: 9px;
+  font-size: 0.9rem;
+}
+
+.w-list .w-chip:first-child {
+  --tone: var(--text);
+}
+
+.w-list li {
+  border-top: 1px solid var(--line);
+}
+
+.w-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.w-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  text-decoration: none;
+}
+
+.w-row:hover {
+  background: rgb(255 255 255 / 4%);
+}
+
+.w-row[aria-current] {
+  background: color-mix(in srgb, var(--tone) 16%, var(--bg));
+}
+
+.w-row b,
+.w-row strong {
+  font-family: var(--heading);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.w-row b,
+.w-row small,
+.w-video b,
+.w-video small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.w-row.coral b,
+small {
+  color: var(--muted);
+}
+
+.w-row strong {
+  color: var(--tone);
+}
+
+small {
+  font-size: 0.92rem;
+}
+
+.w-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: var(--tone, var(--amber));
+  background: color-mix(in srgb, var(--tone, var(--amber)) 18%, var(--bg));
+  font-family: var(--heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+/* Stands out from the tint of the open row */
+.w-row[aria-current] .w-avatar {
+  background: color-mix(in srgb, var(--tone) 34%, var(--bg));
+}
+
+/* The open job */
+.w-detail {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+  padding: 28px 0 64px;
+  container-type: inline-size;
+}
+
+.w-detail > header {
+  display: flex;
+  gap: 24px;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.w-detail h1 {
+  margin-bottom: 4px;
+}
+
+.w-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.w-columns {
+  display: grid;
+  gap: 24px 32px;
+}
+
+.w-status {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 16%, var(--bg));
+}
+
+.w-status > div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.w-status b {
+  font-family: var(--heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.w-status span {
+  font-weight: 600;
+}
+
+.w-track i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tone) 25%, transparent);
+}
+
+.w-track i.is-filled {
+  background: var(--tone);
+}
+
+/* Invisible over the whole panel, so a click anywhere opens the choices */
+.w-status select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.w-status:has(:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.w-status option {
+  color: var(--text);
+  background: var(--panel);
+}
+
+.w-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.w-facts > div {
+  padding: 12px 16px 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.w-facts .is-wide {
+  grid-column: 1 / -1;
+}
+
+.w-facts dt {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.w-facts dd,
+.w-text p,
+.w-text li,
+.w-person h1,
+.w-card dd {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.w-facts .is-short {
+  font-family: var(--heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.w-text {
+  display: grid;
+  gap: 6px;
+}
+
+.w-text p,
+.w-text li {
+  max-width: 70ch;
+  line-height: 1.55;
+}
+
+.w-text ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.w-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+/* Keeps the legend inside the card */
+.w-card legend {
+  float: left;
+  padding: 0;
+}
+
+.w-links {
+  gap: 4px;
+}
+
+.w-links li {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.w-links span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.w-video {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.w-video:hover b {
+  text-decoration: underline;
+}
+
+.w-video img {
+  border-radius: 10px;
+  background: var(--line);
+  object-fit: cover;
+}
+
+/* Forms, profile and messages */
+.w-page {
+  display: grid;
+  gap: 16px;
+  width: min(100% - 48px, 1120px);
+  margin: 0 auto;
+  padding: 28px 0 0;
+}
+
+.w-small {
+  width: min(100% - 48px, 560px);
+  padding-bottom: 48px;
+}
+
+.w-form {
+  display: grid;
+  gap: 16px;
+}
+
+.w-save {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 14px 0 20px;
+  background: var(--bg);
+}
+
+.w-save p {
+  max-width: none;
+  flex-basis: 100%;
+}
+
+.w-save .button {
+  min-width: 180px;
+}
+
+.w-paste {
+  width: min(100% - 48px, 800px);
+}
+
+.w-post {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.w-post textarea {
+  height: max(280px, calc(100vh - 340px));
+  padding: 16px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  outline: 0;
+  color: inherit;
+  background: var(--panel);
+  font: inherit;
+  resize: none;
+}
+
+.w-post textarea:focus {
+  border-color: var(--amber);
+}
+
+.w-post .w-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+/* A band of light sweeps down the post while it is being read */
+.is-reading::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 33%;
+  border-bottom: 2px solid var(--amber);
+  background: linear-gradient(transparent, rgb(255 194 71 / 24%));
+  animation: w-sweep 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes w-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(300%);
+  }
+}
+
+.w-person {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.w-person .w-avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  font-size: 2rem;
+}
+
+.w-card dd {
+  font-weight: 600;
+}
+
+.w-message {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 18vh 24px;
+  text-align: center;
+}
+
+main .w-message > * {
+  justify-self: center;
+}
+
+@media (min-width: 900px) {
+  .w-split {
+    grid-template-columns: minmax(330px, 27%) minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .w-list {
+    position: sticky;
+    top: var(--bar);
+    height: calc(100vh - var(--bar));
+    padding-right: 8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .w-form {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+}
+
+@container (min-width: 820px) {
+  .w-columns {
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+    align-items: start;
+  }
+}
+
+/* A small window on a computer */
+@media (max-width: 760px) {
+  .w-bar .logo-text > :last-child,
+  .w-bar .logo-name::after {
+    display: none;
+  }
+
+  .w-bar nav {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-reading::after {
+    top: 33%;
+  }
+}

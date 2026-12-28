@@ -1,5 +1,6 @@
 import Board from './Board.jsx';
 import Download from './Download.jsx';
+import WebAppLink from './WebAppLink.jsx';
 
 const Hero = () => (
   <section className="hero" id="top">
@@ -10,6 +11,7 @@ const Hero = () => (
         JOLT and it keeps the details, and where you stand, in one list.
       </p>
       <Download />
+      <WebAppLink className="text-link">Start using JOLT here!</WebAppLink>
     </div>
     <Board />
   </section>
