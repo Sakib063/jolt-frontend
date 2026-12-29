@@ -36,12 +36,26 @@ const HowItWorks = () => {
   const { id, steps, width, height, address } = VIEWS.find(
     (view) => view.id === (isPhone ? 'app' : viewId)
   );
+  const tabs = !isPhone && <ViewTabs views={VIEWS} selected={id} onChange={setViewId} />;
 
   return (
     <section className="how" id="how">
       <h2>From a post to a plan, in five steps</h2>
-      {!isPhone && <ViewTabs views={VIEWS} selected={id} onChange={setViewId} />}
+      {!isWide && tabs}
       <div className={`${isWide ? 'has-screen' : 'swipe'} is-${id}`}>
+        {isWide && (
+          <div className="stage-screen">
+            {tabs}
+            <div key={id} aria-hidden="true" className="frame" style={{ '--side': active % 2 ? 1 : -1 }}>
+              {address && <BrowserBar address={address} />}
+              <div className="frame-screen">
+                {steps.map(({ title, screen }, i) => (
+                  <img key={title} src={screen} alt="" style={{ '--from': Math.sign(i - active) }} />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
         <ol ref={list} tabIndex={isWide ? undefined : 0} aria-label="Steps">
           {/* Keyed by position, so switching the view keeps your place */}
           {steps.map(({ title, text, screen, alt }, i) => (
@@ -66,18 +80,6 @@ const HowItWorks = () => {
             {steps.map(({ title }, i) => (
               <i key={title} className={i === active ? 'is-active' : undefined} />
             ))}
-          </div>
-        )}
-        {isWide && (
-          <div className="stage-screen" aria-hidden="true">
-            <div key={id} className="frame" style={{ '--side': active % 2 ? 1 : -1 }}>
-              {address && <BrowserBar address={address} />}
-              <div className="frame-screen">
-                {steps.map(({ title, screen }, i) => (
-                  <img key={title} src={screen} alt="" style={{ '--from': Math.sign(i - active) }} />
-                ))}
-              </div>
-            </div>
           </div>
         )}
       </div>

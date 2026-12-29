@@ -694,26 +694,32 @@ mark.is-active {
   opacity: 1;
 }
 
-/* Below the header and the tabs */
+/* The tabs and the picture, which stay below the header as one piece */
 .stage-screen {
   position: sticky;
-  top: 132px;
+  top: 64px;
+  grid-area: 1 / 2;
   display: grid;
-  grid-template-rows: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
   place-items: center;
-  height: calc(100vh - 132px);
+  /* Short enough to stay in place until the last step has been read */
+  height: calc(94vh - 64px);
+}
+
+.stage-screen .view-tabs {
+  margin-top: 16px;
 }
 
 /* A soft light behind the picture */
 .stage-screen::before {
   content: '';
   position: absolute;
-  inset: 4% 0;
+  inset: 68px 0 0;
   background: radial-gradient(closest-side, rgb(143 168 255 / 26%), transparent);
 }
 
 .frame {
-  height: 90%;
+  height: 94%;
   aspect-ratio: 750 / 1624;
   overflow: hidden;
   border: 8px solid #39435b;
@@ -733,7 +739,7 @@ mark.is-active {
 /* A web page in a browser, with its address above it */
 .is-site .frame {
   --tilt: 3deg;
-  width: min(100%, (100vh - 200px) * 1.42);
+  width: min(100%, (94vh - 190px) * 1.42);
   height: auto;
   aspect-ratio: auto;
   border: 0;
@@ -978,21 +984,6 @@ footer {
   .breakdown-body .post {
     position: sticky;
     top: 96px;
-  }
-
-  /* Stays above the picture, so you can switch at any step */
-  .view-tabs {
-    position: sticky;
-    top: 80px;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-    gap: 48px;
-  }
-
-  .view-tabs > div {
-    grid-column: 2;
-    justify-self: center;
   }
 }
 
