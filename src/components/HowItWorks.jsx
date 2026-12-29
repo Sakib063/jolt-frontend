@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { STEPS } from '../content/steps.js';
-import useMediaQuery from '../hooks/useMediaQuery.js';
+import { VIEWS } from '../content/steps.js';
+import useMediaQuery, { useIsPhone } from '../hooks/useMediaQuery.js';
+import ViewTabs from './ViewTabs.jsx';
 
-// Beside the phone, the active step is the one crossing the middle of the window.
+// Beside the picture, the active step is the one crossing the middle of the window.
 // In the swipeable row, it is the one in view
 const useActiveStep = (listRef, isRow) => {
   const [active, setActive] = useState(0);
@@ -28,14 +29,20 @@ const HowItWorks = () => {
   const list = useRef(null);
   const isWide = useMediaQuery('(min-width: 860px)');
   const active = useActiveStep(list, !isWide);
+  const isPhone = useIsPhone();
+  const [viewId, setViewId] = useState(VIEWS[0].id);
+  // The site version is only for computers, so phones see the app
+  const { id, steps, width, height } = VIEWS.find((view) => view.id === (isPhone ? 'app' : viewId));
 
   return (
     <section className="how" id="how">
       <h2>From a post to a plan, in five steps</h2>
-      <div className={isWide ? 'has-phone' : 'swipe'}>
+      {!isPhone && <ViewTabs views={VIEWS} selected={id} onChange={setViewId} />}
+      <div className={`${isWide ? 'has-screen' : 'swipe'} is-${id}`}>
         <ol ref={list} tabIndex={isWide ? undefined : 0} aria-label="Steps">
-          {STEPS.map(({ title, text, screen, alt }, i) => (
-            <li key={title} className={i === active ? 'is-active' : undefined}>
+          {/* Keyed by position, so switching the view keeps your place */}
+          {steps.map(({ title, text, screen, alt }, i) => (
+            <li key={i} className={i === active ? 'is-active' : undefined}>
               <div>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -44,8 +51,8 @@ const HowItWorks = () => {
                 className={isWide ? 'visually-hidden' : 'screen'}
                 src={screen}
                 alt={alt}
-                width="750"
-                height="1624"
+                width={width}
+                height={height}
                 loading="lazy"
               />
             </li>
@@ -53,17 +60,19 @@ const HowItWorks = () => {
         </ol>
         {!isWide && (
           <div className="dots" aria-hidden="true">
-            {STEPS.map(({ title }, i) => (
+            {steps.map(({ title }, i) => (
               <i key={title} className={i === active ? 'is-active' : undefined} />
             ))}
           </div>
         )}
         {isWide && (
-          <div className="phone" aria-hidden="true">
-            <div className="phone-frame" style={{ '--side': active % 2 ? 1 : -1 }}>
-              {STEPS.map(({ title, screen }, i) => (
-                <img key={title} src={screen} alt="" style={{ '--from': Math.sign(i - active) }} />
-              ))}
+          <div className="stage-screen" aria-hidden="true">
+            <div key={id} className="frame" style={{ '--side': active % 2 ? 1 : -1 }}>
+              <div>
+                {steps.map(({ title, screen }, i) => (
+                  <img key={title} src={screen} alt="" style={{ '--from': Math.sign(i - active) }} />
+                ))}
+              </div>
             </div>
           </div>
         )}

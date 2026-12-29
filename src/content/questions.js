@@ -15,7 +15,7 @@ export const QUESTIONS = [
   {
     question: 'Do I need an account?',
     answer:
-      'BYes. Your jobs are saved to your account, so they are still there when you change devices.',
+      'Yes. Your jobs are saved to your account, so they are still there when you change devices.',
   },
   {
     question: 'Is there an iPhone version?',
