@@ -599,40 +599,62 @@ mark.is-active {
   clip-path: inset(50%);
 }
 
-/* Site and App */
+/* Online and App */
 .view-tabs {
   margin-top: 28px;
 }
 
 .view-tabs > div {
-  display: flex;
-  gap: 4px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   width: fit-content;
-  padding: 4px;
-  border-radius: 14px;
-  background: var(--panel);
+}
+
+/* The underline, which slides to the selected one */
+.view-tabs > div::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(var(--amber) 0 0) center / 60% 100% no-repeat;
+  transform: translateX(calc(var(--selected) * 100%));
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
 .view-tabs button {
-  min-width: 92px;
-  padding: 9px 20px;
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px 13px;
   border: 0;
-  border-radius: 10px;
   color: var(--muted);
   background: none;
+  font-size: 1.05rem;
   font-weight: 700;
-  transition:
-    color 0.2s,
-    background 0.2s;
+  transition: color 0.2s;
 }
 
-.view-tabs button:hover {
+.view-tabs button:hover,
+.view-tabs button[aria-pressed='true'] {
   color: var(--text);
 }
 
-.view-tabs button[aria-pressed='true'] {
-  color: var(--on-amber);
-  background: var(--amber);
+.view-tabs svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.view-tabs button[aria-pressed='true'] svg {
+  color: var(--amber);
 }
 
 /* The site's pictures are wide, so their cards are too */
@@ -645,8 +667,8 @@ mark.is-active {
 .swipe.is-site .screen {
   max-width: none;
   height: auto;
-  border-width: 4px;
-  border-radius: 12px;
+  border: 0;
+  border-radius: 14px;
 }
 
 .has-screen {
@@ -682,6 +704,14 @@ mark.is-active {
   height: calc(100vh - 132px);
 }
 
+/* A soft light behind the picture */
+.stage-screen::before {
+  content: '';
+  position: absolute;
+  inset: 4% 0;
+  background: radial-gradient(closest-side, rgb(143 168 255 / 26%), transparent);
+}
+
 .frame {
   height: 90%;
   aspect-ratio: 750 / 1624;
@@ -694,42 +724,54 @@ mark.is-active {
   animation: appear 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
-.frame > div {
+.frame-screen {
   position: relative;
   height: 100%;
   overflow: hidden;
 }
 
-/* A browser window, with its three buttons in the top bar */
+/* A web page in a browser, with its address above it */
 .is-site .frame {
-  --tilt: 4deg;
-  width: min(100%, (100vh - 190px) * 1.45);
+  --tilt: 3deg;
+  width: min(100%, (100vh - 200px) * 1.42);
   height: auto;
   aspect-ratio: auto;
-  padding: 30px 5px 5px;
   border: 0;
-  border-radius: 14px;
-  background: #39435b;
-}
-
-.is-site .frame::before {
-  content: '';
-  position: absolute;
-  top: 10px;
-  left: 14px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--faint);
+  border-radius: 20px;
   box-shadow:
-    16px 0 var(--faint),
-    32px 0 var(--faint);
+    0 0 0 1px rgb(255 255 255 / 8%),
+    0 30px 60px -20px rgb(0 0 0 / 70%);
 }
 
-.is-site .frame > div {
+.is-site .frame-screen {
   height: auto;
   aspect-ratio: 1600 / 1077;
-  border-radius: 0 0 9px 9px;
+}
+
+.browser-bar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 9px 18px;
+  color: var(--muted);
+  background: linear-gradient(#2c3550, #222a3e);
+  font-size: 0.82rem;
+}
+
+.browser-bar svg {
+  flex: none;
+  width: 72px;
+}
+
+.browser-bar span {
+  flex: 1;
+  padding: 4px 16px;
+  overflow: hidden;
+  border-radius: 99px;
+  color: var(--text);
+  background: rgb(15 20 32 / 60%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The next screen slides up from below, and the last one leaves at the top */

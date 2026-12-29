@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { VIEWS } from '../content/steps.js';
 import useMediaQuery, { useIsPhone } from '../hooks/useMediaQuery.js';
+import BrowserBar from './BrowserBar.jsx';
 import ViewTabs from './ViewTabs.jsx';
 
 // Beside the picture, the active step is the one crossing the middle of the window.
@@ -32,7 +33,9 @@ const HowItWorks = () => {
   const isPhone = useIsPhone();
   const [viewId, setViewId] = useState(VIEWS[0].id);
   // The site version is only for computers, so phones see the app
-  const { id, steps, width, height } = VIEWS.find((view) => view.id === (isPhone ? 'app' : viewId));
+  const { id, steps, width, height, address } = VIEWS.find(
+    (view) => view.id === (isPhone ? 'app' : viewId)
+  );
 
   return (
     <section className="how" id="how">
@@ -68,7 +71,8 @@ const HowItWorks = () => {
         {isWide && (
           <div className="stage-screen" aria-hidden="true">
             <div key={id} className="frame" style={{ '--side': active % 2 ? 1 : -1 }}>
-              <div>
+              {address && <BrowserBar address={address} />}
+              <div className="frame-screen">
                 {steps.map(({ title, screen }, i) => (
                   <img key={title} src={screen} alt="" style={{ '--from': Math.sign(i - active) }} />
                 ))}

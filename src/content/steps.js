@@ -77,6 +77,13 @@ const SITE_STEPS = [
 
 /** The first one is shown by default. Sizes are those of the pictures. */
 export const VIEWS = [
-  { id: 'site', label: 'Site', steps: SITE_STEPS, width: 1600, height: 1077 },
+  {
+    id: 'site',
+    label: 'Online',
+    steps: SITE_STEPS,
+    width: 1600,
+    height: 1077,
+    address: 'joltapp.netlify.app/app',
+  },
   { id: 'app', label: 'App', steps: APP_STEPS, width: 750, height: 1624 },
 ];
